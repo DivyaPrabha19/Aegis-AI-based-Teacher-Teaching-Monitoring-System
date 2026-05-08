@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block page_title %}Archive Submission{% endblock %}
+
+{% block content %}
+<div class="card mb-10 border-l-4 border-secondary p-8 relative overflow-hidden group">
+ <div
+ class="absolute -right-4 -top-4 w-24 h-24 bg-secondary/5 rounded-full blur-2xl group-hover:bg-secondary/10 transition-all pointer-events-none">
+ </div>
+ <div class="flex gap-6 items-center relative z-10">
+ <div
+ class="w-14 h-14 rounded-2xl flex items-center justify-center text-secondary border border-secondary/35 transition-all group-hover:scale-110 group-hover:border-secondary/60" style="background:rgba(139,92,246,0.08);">
+ <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+ </div>
+ <div>
+ <h3 class="m-0 text-2xl font-black text-text-main uppercase tracking-wider italic">Submit Lesson Notes</h3>
+ <p class="text-text-dim text-[0.7rem] font-black uppercase tracking-widest mt-1 italic">Log
+ your teaching session details and notes</p>
+ </div>
+ </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+ <div class="lg:col-span-8 flex flex-col gap-8">
+ <div class="card p-10 border-t-4 border-secondary/30 relative overflow-hidden bg-card-glass">
+ <div
+ class="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none">
+ </div>
+
+ <form method="POST" class="flex flex-col gap-8 relative z-10">
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+ <div class="space-y-4">
+ <label
+ class="text-[0.65rem] font-black text-text-dim uppercase tracking-[0.25em] mb-2 block italic">Identify
+ Source</label>
+ <div class="relative group">
+ <span class="absolute left-5 top-1/2 -translate-y-1/2 text-text-dim group-focus-within:text-secondary transition-colors pointer-events-none">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+ </span>
+ <select name="teacher_id" required
+ class="pl-14 bg-card-glass border-border-glass h-14 w-full rounded-2xl text-text-main focus:border-secondary/40 focus:ring-1 focus:ring-secondary/10 transition-all text-sm font-bold tracking-widest uppercase italic">
+ <option value="" class="bg-bg-dark">Select identity...</option>
+ {% for t in teachers %}
+ <option value="{{ t[0] }}" class="bg-bg-dark">{{ t[1] }}</option>
+ {% endfor %}
+ </select>
+ </div>
+ </div>
+
+ <div class="space-y-4">
+ <label
+ class="text-[0.65rem] font-black text-text-dim uppercase tracking-[0.25em] mb-2 block italic">Target
+ Sector / Hub</label>
+ <div class="relative group">
+ <span class="absolute left-5 top-1/2 -translate-y-1/2 text-text-dim group-focus-within:text-secondary transition-colors pointer-events-none">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+ </span>
+ <input type="text" name="class_name" placeholder="e.g. SECTOR-101" required
+ class="pl-14 bg-card-glass border-border-glass h-14 w-full rounded-2xl text-text-main focus:border-secondary/40 focus:ring-1 focus:ring-secondary/10 transition-all text-sm font-bold tracking-widest uppercase italic placeholder:text-text-main/5">
+ </div>
+ </div>
+ </div>
+
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+ <div class="space-y-4">
+ <label
+ class="text-[0.65rem] font-black text-text-dim uppercase tracking-[0.25em] mb-2 block italic">Session
+ Time</label>
+ <div class="relative group">
+ <span class="absolute left-5 top-1/2 -translate-y-1/2 text-text-dim group-focus-within:text-secondary transition-colors pointer-events-none">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+ </span>
+ <select name="session" required
+ class="pl-14 bg-card-glass border-border-glass h-14 w-full rounded-2xl text-text-main focus:border-secondary/40 focus:ring-1 focus:ring-secondary/10 transition-all text-sm font-bold tracking-widest uppercase italic">
+ <option value="" class="bg-bg-dark">Select session...</option>
+ <option value="AM" class="bg-bg-dark">Morning Session (AM)</option>
+ <option value="PM" class="bg-bg-dark">Afternoon Session (PM)</option>
+ </select>
+ </div>
+ </div>
+
+ <div class="space-y-4">
+ <label
+ class="text-[0.65rem] font-black text-text-dim uppercase tracking-[0.25em] mb-2 block italic">Lesson
+ Topic</label>
+ <div class="relative group">
+ <span class="absolute left-5 top-1/2 -translate-y-1/2 text-text-dim group-focus-within:text-secondary transition-colors pointer-events-none">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+ </span>
+ <input type="text" name="lesson_topic" placeholder="Topic / Focus area" required
+ class="pl-14 bg-card-glass border-border-glass h-14 w-full rounded-2xl text-text-main focus:border-secondary/40 focus:ring-1 focus:ring-secondary/10 transition-all text-sm font-bold tracking-widest uppercase italic placeholder:text-text-main/5">
+ </div>
+ </div>
+ </div>
+
+ <div class="space-y-4">
+ <label
+ class="text-[0.65rem] font-black text-text-dim uppercase tracking-[0.25em] mb-2 block italic">Lesson
+ Notes</label>
+ <div class="relative group">
+ <span class="absolute left-6 top-7 text-text-dim group-focus-within:text-secondary transition-colors pointer-events-none">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+ </span>
+ <textarea name="notes" placeholder="Write detailed session notes here..." required
+ class="pl-16 pr-8 py-8 bg-card-glass border-border-glass min-h-[250px] w-full rounded-[40px] text-text-main focus:border-secondary/40 focus:ring-1 focus:ring-secondary/10 transition-all text-sm font-bold tracking-widest leading-relaxed italic placeholder:text-text-main/5 uppercase shadow-inner"></textarea>
+ </div>
+ </div>
+
+ <div class="pt-10 flex flex-col sm:flex-row gap-6">
+ <button type="submit"
+ class="btn btn-primary flex-[2] justify-center items-center gap-4 h-16 text-xs font-black rounded-2xl bg-gradient-to-br from-secondary to-secondary-dark border-none shadow-xl shadow-secondary/20 hover:shadow-secondary/40 transition-all uppercase tracking-[0.2em] italic text-text-main text-xs">
+ <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+ Submit Notes
+ </button>
+ <a href="/lesson_notes"
+ class="btn border border-border-glass bg-card-glass h-16 sm:w-48 justify-center text-text-dim rounded-2xl hover:text-text-main hover:bg-card-glass transition-all font-black uppercase tracking-[0.2em] text-[0.65rem] italic">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+ Cancel
+ </a>
+ </div>
+ </form>
+ </div>
+ </div>
+
+ <div class="lg:col-span-4 flex flex-col gap-8">
+ <div class="card p-8 bg-secondary/5 border-l-4 border-secondary relative overflow-hidden group">
+ <div
+ class="absolute -right-8 -top-8 w-24 h-24 bg-secondary/10 rounded-full blur-2xl group-hover:bg-secondary/20 transition-all">
+ </div>
+ <h4
+ class="text-[0.65rem] font-black mb-8 flex items-center gap-3 uppercase tracking-[0.25em] text-text-main italic ">
+ <span class="w-7 h-7 bg-secondary/15 rounded-lg flex items-center justify-center">
+ <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+ </span>
+ Submission Guide
+ </h4>
+ <div class="space-y-8 relative z-10">
+ <div class="flex gap-5 items-start group/item">
+ <div
+ class="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary border border-secondary/20 group-hover/item:scale-110 transition-transform shrink-0 shadow-lg shadow-secondary/5">
+ <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+ </div>
+ <div>
+ <div
+ class="text-[0.65rem] font-black text-text-main uppercase tracking-widest italic mb-1 ">
+ Detailed Notes</div>
+ <p
+ class="text-[0.7rem] text-text-dim leading-relaxed font-bold italic uppercase tracking-widest">
+ Include lesson objectives, topics covered, and student engagement levels.</p>
+ </div>
+ </div>
+ <div class="flex gap-5 items-start group/item">
+ <div
+ class="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary border border-secondary/20 group-hover/item:scale-110 transition-transform shrink-0 shadow-lg shadow-secondary/5">
+ <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+ </div>
+ <div>
+ <div
+ class="text-[0.65rem] font-black text-text-main uppercase tracking-widest italic mb-1 ">
+ Accuracy Matters</div>
+ <p
+ class="text-[0.7rem] text-text-dim leading-relaxed font-bold italic uppercase tracking-widest">
+ Accurate submissions help admin review and evaluate lesson delivery quality.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="card p-8 border border-border-glass bg-card-glass group overflow-hidden relative">
+ <div
+ class="absolute -right-10 -bottom-10 w-32 h-32 bg-secondary/5 rounded-full blur-3xl group-hover: transition-opacity">
+ </div>
+ <h4
+ class="text-[0.65rem] font-black mb-5 flex items-center gap-3 uppercase tracking-[0.25em] text-text-main italic ">
+ <span class="w-7 h-7 bg-gray-100 rounded-lg flex items-center justify-center">
+ <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+ </span>
+ Reminder
+ </h4>
+ <p
+ class="text-[0.75rem] text-text-dim leading-relaxed font-bold italic m-0 uppercase tracking-widest">
+ Include classroom conditions and student engagement levels for enhanced monitoring accuracy.
+ </p>
+ </div>
+ </div>
+</div>
+{% endblock %}

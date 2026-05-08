@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block page_title %}Transmission Feed{% endblock %}
+
+{% block content %}
+<div class="card mb-10 border-l-4 border-primary p-8 relative overflow-hidden group">
+ <div
+ class="absolute -right-4 -top-4 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-all pointer-events-none">
+ </div>
+ <div class="flex flex-wrap justify-between items-center gap-6 relative z-10">
+ <div class="flex gap-6 items-center">
+ <div
+ class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary shadow-[0_0_20px_rgba(0,123,255,0.2)] border border-primary/20 transition-all group-hover:scale-110">
+ <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+ </div>
+ <div>
+ <h3 class="m-0 text-2xl font-black text-text-main uppercase tracking-wider italic">Live Sessions Feed</h3>
+ <p class="text-text-dim text-[0.7rem] font-black uppercase tracking-widest mt-1 italic">Live
+ monitoring of active teaching sessions</p>
+ </div>
+ </div>
+ <a href="/start_session"
+ class="relative z-10 btn btn-primary h-16 px-10 rounded-2xl bg-gradient-to-br from-primary to-primary-dark border-none font-black shadow-xl shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-1 transition-all uppercase tracking-[0.2em] italic text-xs">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+ Start Session
+ </a>
+ </div>
+</div>
+
+<div class="card p-0 border border-border-glass bg-card-glass overflow-hidden group/table relative">
+ <div
+ class="absolute bottom-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl group-hover/table: transition-opacity pointer-events-none">
+ </div>
+
+ <div class="p-8 border-b border-border-glass flex justify-between items-center bg-card-glass relative z-10">
+ <h4
+ class="text-[0.65rem] font-black m-0 flex items-center gap-3 uppercase tracking-[0.3em] text-text-main italic ">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 text-primary"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+ Active Classes
+ </h4>
+ <div class="text-[0.6rem] font-black text-primary uppercase tracking-[0.3em] italic animate-pulse">
+ BUFFER OPTIMIZED
+ </div>
+ </div>
+
+ <div class="overflow-x-auto text-[0.6rem] sm:text-[0.7rem] relative z-10">
+ <table class="w-full text-left border-collapse">
+ <thead>
+ <tr class="bg-card-glass">
+ <th class="px-10 py-6 font-black text-text-dim uppercase tracking-[0.3em] italic ">
+ Teacher Name</th>
+ <th class="px-8 py-6 font-black text-text-dim uppercase tracking-[0.3em] italic ">Class Context</th>
+ <th class="px-8 py-6 font-black text-text-dim uppercase tracking-[0.3em] italic ">Lesson Topic</th>
+ <th
+ class="px-8 py-6 font-black text-text-dim uppercase tracking-[0.3em] italic text-center">
+ Start Time</th>
+ <th
+ class="px-8 py-6 font-black text-text-dim uppercase tracking-[0.3em] italic text-center">
+ End Time</th>
+ <th
+ class="px-10 py-6 font-black text-text-dim uppercase tracking-[0.3em] italic text-right">
+ Actions</th>
+ </tr>
+ </thead>
+ <tbody class="divide-y divide-white/[0.03]">
+ {% for session in sessions %}
+ <tr class="hover:bg-primary/[0.03] transition-all group">
+ <td class="px-10 py-6">
+ <div class="flex items-center gap-4">
+ <div class="w-1.5 h-6 bg-primary/20 rounded-full group-hover:bg-primary transition-colors">
+ </div>
+ <span
+ class="font-black text-text-main italic uppercase tracking-wider text-sm group-hover:translate-x-1 transition-transform">{{
+ session[7] }}</span>
+ </div>
+ </td>
+ <td class="px-8 py-6">
+ <span
+ class="inline-flex items-center px-4 py-1.5 bg-card-glass border border-border-glass rounded-xl font-black uppercase tracking-[0.2em] italic text-text-dim ">
+ {{ session[2] }}
+ </span>
+ </td>
+ <td class="px-8 py-6">
+ <span
+ class="text-primary font-black uppercase tracking-widest text-[0.6rem] bg-primary/5 px-4 py-1.5 rounded-xl border border-primary/20 shadow-inner">
+ {{ session[5] }}
+ </span>
+ </td>
+ <td class="px-8 py-6 text-center">
+ <div
+ class="inline-flex items-center gap-3 font-black text-[0.65rem] tracking-widest uppercase italic">
+ <span class="text-text-dim ">{{ session[3] }}</span>
+ <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3 text-primary/40"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+ <span
+ class="{{ 'text-text-main italic ' if session[4] else 'text-success animate-pulse' }}">
+ {{ session[4] or 'ONGOING' }}
+ </span>
+ </div>
+ </td>
+ <td class="px-8 py-6 text-center">
+ <div class="flex items-center justify-center gap-4">
+ {% if session[6] == 'Active' %}
+ <div class="flex items-center gap-2">
+ <span
+ class="w-2 h-2 bg-success rounded-full animate-ping shadow-[0_0_10px_#00ff88]"></span>
+ <span
+ class="text-[0.6rem] font-black text-success uppercase tracking-[0.25em] italic">ACTIVE
+ FEED</span>
+ </div>
+ {% else %}
+ <div class="flex items-center gap-2">
+ <span class="w-2 h-2 bg-card-glass rounded-full "></span>
+ <span
+ class="text-[0.6rem] font-black text-text-main/20 uppercase tracking-[0.25em] italic">ARCHIVED</span>
+ </div>
+ {% endif %}
+ </div>
+ </td>
+ <td class="px-10 py-6 text-right">
+ {% if session[6] == 'Active' %}
+ <a href="/end_session/{{ session[0] }}"
+ class="inline-flex items-center gap-3 bg-accent/5 text-accent text-[0.6rem] font-black uppercase tracking-[0.2em] italic px-6 py-2.5 rounded-2xl border border-accent/20 hover:bg-accent hover:text-text-main transition-all shadow-lg hover:shadow-accent/40">
+ <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+ Terminate Stream
+ </a>
+ {% else %}
+ <div class="flex justify-end ">
+ <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 text-text-dim"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+ </div>
+ {% endif %}
+ </td>
+ </tr>
+ {% endfor %}
+ </tbody>
+ </table>
+ </div>
+
+ {% if not sessions %}
+ <div class="text-center py-40 bg-card-glass relative overflow-hidden">
+ <div class="absolute inset-0 bg-primary/5 blur-3xl rounded-full translate-y-1/2"></div>
+ <div class="relative z-10 group">
+ <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-16 mx-auto mb-8 text-text-dim group-hover:scale-110 transition-transform"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+ <h3 class="font-black uppercase tracking-[0.3em] italic text-text-dim text-lg">No active sessions</h3>
+ <p class="text-[0.6rem] font-black uppercase tracking-[0.2em] italic mt-2">No teachers are currently teaching</p>
+ </div>
+ </div>
+ {% endif %}
+</div>
+{% endblock %}
